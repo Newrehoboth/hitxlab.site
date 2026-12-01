@@ -68,6 +68,58 @@ export function PostCard({ post, onDelete }: { post: CommunityPost; onDelete?: (
   // Debug logging for avatar
   console.log("[PostCard] Post author:", authorUsername, "Avatar URL:", authorAvatar?.substring(0, 50));
   
+  // Function to linkify URLs in text
+  const linkifyText = (text: string) => {
+    // URL regex pattern
+    const urlPattern = /(https?:\/\/[^\s]+)|(www\.[^\s]+)|([a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]\.[^\s]+)/g;
+    
+    const parts = [];
+    let lastIndex = 0;
+    let match;
+    
+    while ((match = urlPattern.exec(text)) !== null) {
+      // Add text before the URL
+      if (match.index > lastIndex) {
+        parts.push(
+          <span key={`text-${lastIndex}`}>{text.substring(lastIndex, match.index)}</span>
+        );
+      }
+      
+      // Add the URL as a link
+      let url = match[0];
+      let href = url;
+      
+      // Add https:// if not present
+      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+        href = 'https://' + url;
+      }
+      
+      parts.push(
+        <a
+          key={`link-${match.index}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-red-500 hover:underline"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {url}
+        </a>
+      );
+      
+      lastIndex = match.index + match[0].length;
+    }
+    
+    // Add remaining text
+    if (lastIndex < text.length) {
+      parts.push(
+        <span key={`text-${lastIndex}`}>{text.substring(lastIndex)}</span>
+      );
+    }
+    
+    return parts.length > 0 ? parts : text;
+  };
+  
   // Load user avatar
   useEffect(() => {
     if (!user) return;
@@ -270,7 +322,9 @@ export function PostCard({ post, onDelete }: { post: CommunityPost; onDelete?: (
 
           {/* Post Content */}
           <div className="mb-3">
-            <p className="whitespace-pre-wrap text-[15px] leading-normal">{post.content}</p>
+            <p className="whitespace-pre-wrap text-[15px] leading-normal">
+              {linkifyText(post.content)}
+            </p>
           </div>
 
           {/* Media Carousel - Horizontal Scroll */}
