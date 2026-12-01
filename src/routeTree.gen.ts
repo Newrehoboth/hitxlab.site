@@ -21,6 +21,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminPayoutsRouteImport } from './routes/admin/payouts'
 import { Route as ArtistDashboardRouteImport } from './routes/artist/dashboard'
 import { Route as BeatIdRouteImport } from './routes/beat.$id'
+import { Route as CommunityIndexRouteImport } from './routes/community/index'
 import { Route as DashboardLibraryRouteImport } from './routes/dashboard/library'
 import { Route as DebugPurchasesRouteImport } from './routes/debug/purchases'
 import { Route as ProducerUsernameRouteImport } from './routes/producer/$username'
@@ -31,6 +32,7 @@ import { Route as ProducerUploadRouteImport } from './routes/producer/upload'
 import { Route as ProducerUploadSamplePackRouteImport } from './routes/producer/upload-sample-pack'
 import { Route as PurchaseSuccessRouteImport } from './routes/purchase/success'
 import { Route as SamplePackIdRouteImport } from './routes/sample-pack.$id'
+import { Route as CommunityPostPostIdRouteImport } from './routes/community/post/$postId'
 import { Route as ProducerEditIdRouteImport } from './routes/producer/edit.$id'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
@@ -94,6 +96,11 @@ const BeatIdRoute = BeatIdRouteImport.update({
   path: '/beat/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityIndexRoute = CommunityIndexRouteImport.update({
+  id: '/community/',
+  path: '/community/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardLibraryRoute = DashboardLibraryRouteImport.update({
   id: '/dashboard/library',
   path: '/dashboard/library',
@@ -145,6 +152,11 @@ const SamplePackIdRoute = SamplePackIdRouteImport.update({
   path: '/sample-pack/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityPostPostIdRoute = CommunityPostPostIdRouteImport.update({
+  id: '/community/post/$postId',
+  path: '/community/post/$postId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProducerEditIdRoute = ProducerEditIdRouteImport.update({
   id: '/producer/edit/$id',
   path: '/producer/edit/$id',
@@ -180,6 +192,8 @@ export interface FileRoutesByFullPath {
   '/purchase/success': typeof PurchaseSuccessRoute
   '/sample-pack/$id': typeof SamplePackIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/community/': typeof CommunityIndexRoute
+  '/community/post/$postId': typeof CommunityPostPostIdRoute
   '/producer/edit/$id': typeof ProducerEditIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -206,6 +220,8 @@ export interface FileRoutesByTo {
   '/purchase/success': typeof PurchaseSuccessRoute
   '/sample-pack/$id': typeof SamplePackIdRoute
   '/admin': typeof AdminIndexRoute
+  '/community': typeof CommunityIndexRoute
+  '/community/post/$postId': typeof CommunityPostPostIdRoute
   '/producer/edit/$id': typeof ProducerEditIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -233,6 +249,8 @@ export interface FileRoutesById {
   '/purchase/success': typeof PurchaseSuccessRoute
   '/sample-pack/$id': typeof SamplePackIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/community/': typeof CommunityIndexRoute
+  '/community/post/$postId': typeof CommunityPostPostIdRoute
   '/producer/edit/$id': typeof ProducerEditIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -261,6 +279,8 @@ export interface FileRouteTypes {
     | '/purchase/success'
     | '/sample-pack/$id'
     | '/admin/'
+    | '/community/'
+    | '/community/post/$postId'
     | '/producer/edit/$id'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -287,6 +307,8 @@ export interface FileRouteTypes {
     | '/purchase/success'
     | '/sample-pack/$id'
     | '/admin'
+    | '/community'
+    | '/community/post/$postId'
     | '/producer/edit/$id'
     | '/api/public/payments/webhook'
   id:
@@ -313,6 +335,8 @@ export interface FileRouteTypes {
     | '/purchase/success'
     | '/sample-pack/$id'
     | '/admin/'
+    | '/community/'
+    | '/community/post/$postId'
     | '/producer/edit/$id'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
@@ -340,6 +364,8 @@ export interface RootRouteChildren {
   PurchaseSuccessRoute: typeof PurchaseSuccessRoute
   SamplePackIdRoute: typeof SamplePackIdRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  CommunityIndexRoute: typeof CommunityIndexRoute
+  CommunityPostPostIdRoute: typeof CommunityPostPostIdRoute
   ProducerEditIdRoute: typeof ProducerEditIdRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
@@ -430,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeatIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community/': {
+      id: '/community/'
+      path: '/community'
+      fullPath: '/community/'
+      preLoaderRoute: typeof CommunityIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard/library': {
       id: '/dashboard/library'
       path: '/dashboard/library'
@@ -500,6 +533,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SamplePackIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community/post/$postId': {
+      id: '/community/post/$postId'
+      path: '/community/post/$postId'
+      fullPath: '/community/post/$postId'
+      preLoaderRoute: typeof CommunityPostPostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/producer/edit/$id': {
       id: '/producer/edit/$id'
       path: '/producer/edit/$id'
@@ -540,6 +580,8 @@ const rootRouteChildren: RootRouteChildren = {
   PurchaseSuccessRoute: PurchaseSuccessRoute,
   SamplePackIdRoute: SamplePackIdRoute,
   AdminIndexRoute: AdminIndexRoute,
+  CommunityIndexRoute: CommunityIndexRoute,
+  CommunityPostPostIdRoute: CommunityPostPostIdRoute,
   ProducerEditIdRoute: ProducerEditIdRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
