@@ -4,11 +4,15 @@ import { PostCard } from "@/components/community/PostCard";
 import { CreatePostForm } from "@/components/community/CreatePostForm";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Badge } from "@/components/ui/badge";
 import { Users, Plus, Loader2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/store";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { supabase } from "@/integrations/supabase/client";
+import { Navbar } from "@/components/Navbar";
+import { Player } from "@/components/Player";
+import { CartDrawer } from "@/components/CartDrawer";
 
 export const Route = createFileRoute("/community/")({
   component: CommunityPage,
@@ -87,9 +91,11 @@ function CommunityPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      {/* Mobile-first responsive layout */}
-      <div className="w-full lg:max-w-[1280px] lg:mx-auto lg:flex">
+    <>
+      <Navbar />
+      <div className="min-h-screen">
+        {/* Mobile-first responsive layout */}
+        <div className="w-full lg:max-w-[1280px] lg:mx-auto lg:flex">
         {/* Left Sidebar - Hidden on mobile, visible on large screens */}
         <div className="hidden lg:flex w-[275px] flex-col fixed left-0 h-screen px-6 py-4" style={{ left: 'max(0px, calc(50% - 640px))' }}>
           <div className="flex flex-col gap-2">

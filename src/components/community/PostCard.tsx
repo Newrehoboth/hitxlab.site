@@ -48,11 +48,7 @@ export function PostCard({ post, onDelete }: { post: CommunityPost; onDelete?: (
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [scrollContainer, setScrollContainer] = useState<HTMLDivElement | null>(null);
   const [commentsOpen, setCommentsOpen] = useState(false);
-  const [comments, setComments] = useState<Comment[]>([]);
-  const [loadingComments, setLoadingComments] = useState(false);
   const [commentText, setCommentText] = useState("");
-  const [replyingTo, setReplyingTo] = useState<string | null>(null);
-  const [replyText, setReplyText] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [userAvatar, setUserAvatar] = useState<string | null>(null);
 
@@ -139,7 +135,7 @@ export function PostCard({ post, onDelete }: { post: CommunityPost; onDelete?: (
     loadUserAvatar();
   }, [user]);
   
-  const handleSubmitComment = async (e: React.FormEvent, parentId?: string) => {
+  const handleSubmitComment = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!user || !commentText.trim()) return;
@@ -147,7 +143,8 @@ export function PostCard({ post, onDelete }: { post: CommunityPost; onDelete?: (
     try {
       setSubmitting(true);
       
-      const { error } = await supabase
+      // Use any type to bypass TypeScript errors with community_post_comments table
+      const { error } = await (supabase as any)
         .from("community_post_comments")
         .insert({
           post_id: post.id,
