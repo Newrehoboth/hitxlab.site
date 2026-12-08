@@ -31,12 +31,12 @@ export function Navbar() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-1 lg:flex">
-          {/* <Link
+          <Link
             to="/browse"
             className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
           >
             Buy Beats
-          </Link> */}
+          </Link>
           <Link
             to="/creators-for-you"
             className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
@@ -49,26 +49,26 @@ export function Navbar() {
           >
             Sample Packs
           </Link>
-          {/* <Link
+          <Link
             to="/community"
             className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
           >
             Community
-          </Link> */}
-          {/* <Link
+          </Link>
+          <Link
             to="/academy"
             className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
           >
             Academy
-          </Link> */}
-          {/* <a
+          </Link>
+          <a
             href="https://bigvybz.nile.ng"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
           >
             Merch
-          </a> */}
+          </a>
         </nav>
 
         {/* Search */}

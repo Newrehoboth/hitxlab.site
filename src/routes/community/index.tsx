@@ -88,9 +88,10 @@ function CommunityPage() {
 
   return (
     <div className="min-h-screen">
-      <div className="max-w-[1280px] mx-auto flex">
-        {/* Left Sidebar - Navigation */}
-        <div className="hidden lg:flex w-[275px] flex-col fixed left-0 h-screen px-6 py-4" style={{ left: 'calc(50% - 640px)' }}>
+      {/* Mobile-first responsive layout */}
+      <div className="w-full lg:max-w-[1280px] lg:mx-auto lg:flex">
+        {/* Left Sidebar - Hidden on mobile, visible on large screens */}
+        <div className="hidden lg:flex w-[275px] flex-col fixed left-0 h-screen px-6 py-4" style={{ left: 'max(0px, calc(50% - 640px))' }}>
           <div className="flex flex-col gap-2">
             <Link
               to="/"
@@ -151,14 +152,14 @@ function CommunityPage() {
           )}
         </div>
 
-        {/* Main Feed - Wider and centered */}
-        <div className="flex-1 lg:ml-[275px] w-full max-w-[600px] border-x border-white/10" style={{ marginLeft: 'calc(50% - 365px)' }}>
+        {/* Main Feed - Full width on mobile, constrained on desktop */}
+        <div className="w-full lg:flex-1 lg:ml-[275px] lg:max-w-[600px] lg:border-x border-white/10" style={{ marginLeft: 'clamp(0px, calc(50% - 365px), 275px)' }}>
           {/* Header */}
           <div className="sticky top-0 z-10 backdrop-blur-xl bg-black/80 border-b border-white/10">
             <div className="px-4 py-3">
               <h1 className="text-xl font-bold">Community</h1>
               {tag && (
-                <div className="flex items-center gap-2 mt-2">
+                <div className="flex items-center gap-2 mt-2 flex-wrap">
                   <span className="text-sm text-muted-foreground">Filtered by:</span>
                   <Badge variant="secondary" className="text-xs">
                     #{tag}
@@ -172,7 +173,7 @@ function CommunityPage() {
             
             {/* Single Tab */}
             <div className="border-b border-white/10">
-              <div className="px-4 py-4 text-sm font-semibold border-b-4 border-red-500 inline-block">
+              <div className="px-4 py-3 text-sm font-semibold border-b-4 border-red-500 inline-block">
                 For you
               </div>
             </div>
@@ -181,18 +182,18 @@ function CommunityPage() {
           {/* Create Post (Mobile/Inline) */}
           {user && (
             <div className="border-b border-white/10 p-4">
-              <div className="flex gap-3">
+              <div className="flex gap-2 sm:gap-3">
                 <Link to="/producer/$username" params={{ username: user.email?.split("@")[0] || "user" }}>
-                  <Avatar className="h-10 w-10">
+                  <Avatar className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0">
                     {currentUserAvatar ? (
                       <AvatarImage src={currentUserAvatar} alt={user.name} />
                     ) : null}
-                    <AvatarFallback>{user.name[0]?.toUpperCase()}</AvatarFallback>
+                    <AvatarFallback className="text-sm">{user.name[0]?.toUpperCase()}</AvatarFallback>
                   </Avatar>
                 </Link>
                 <button
                   onClick={() => setCreateDialogOpen(true)}
-                  className="flex-1 text-left text-muted-foreground text-lg py-2"
+                  className="flex-1 text-left text-muted-foreground text-base sm:text-lg py-2"
                 >
                   What's on your mind?
                 </button>
@@ -268,8 +269,8 @@ function CommunityPage() {
           )}
         </div>
 
-        {/* Right Sidebar - Trending/Suggestions */}
-        <div className="hidden xl:block w-[350px] px-6 py-4 fixed right-0" style={{ right: 'calc(50% - 640px)' }}>
+        {/* Right Sidebar - Trending/Suggestions - Hidden on mobile and tablets */}
+        <div className="hidden xl:block w-[350px] px-6 py-4 fixed right-0" style={{ right: 'max(0px, calc(50% - 640px))' }}>
           <div className="sticky top-4 space-y-4">
             {/* Search */}
             <div className="relative">
@@ -384,9 +385,19 @@ function CommunityPage() {
         </div>
       </div>
 
-      {/* Create Post Dialog */}
+      {/* Floating Action Button for Mobile */}
+      {user && (
+        <button
+          onClick={() => setCreateDialogOpen(true)}
+          className="lg:hidden fixed bottom-6 right-6 z-50 bg-red-600 hover:bg-red-700 text-white rounded-full p-4 shadow-lg"
+        >
+          <Plus className="h-6 w-6" />
+        </button>
+      )}
+
+      {/* Create Post Dialog - Mobile optimized */}
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="w-[95vw] max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Create a Post</DialogTitle>
           </DialogHeader>
